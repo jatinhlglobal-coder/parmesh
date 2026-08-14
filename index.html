@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pramesh Baghel | Freelancing Services - Professional Websites & Software</title>
+  <meta name="description"
+    content="Pramesh Baghel Freelancing Services - Professional Websites & Software for Your Business. Quality Work, On Time Delivery.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <style>
+    /* Design Tokens & CSS Variables */
+    :root {
+      --navy-dark: #0B1D3A;
+      --navy-primary: #112A52;
+      --navy-medium: #1E3A68;
+      --navy-light: #2C4D75;
+
+      --gold-primary: #E59A00;
+      --gold-bright: #F5A623;
+      --gold-hover: #D08A00;
+      --gold-light: #FFF8E6;
+      --gold-border: #F3C669;
+
+      --bg-white: #FFFFFF;
+      --bg-light: #F4F7FB;
+      --bg-soft-blue: #EBF3FA;
+
+      --text-dark: #0E1D33;
+      --text-muted: #4A5B73;
+      --text-light: #6C7D93;
+      --white: #FFFFFF;
+
+      --shadow-sm: 0 2px 8px rgba(11, 29, 58, 0.05);
+      --shadow-md: 0 4px 20px rgba(11, 29, 58, 0.08);
+      --shadow-lg: 0 10px 30px rgba(11, 29, 58, 0.12);
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-full: 9999px;
+
+      --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    /* Reset & Base Styles */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Poppins', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-light);
+      color: var(--text-dark);
+      line-height: 1.6;
+      padding-top: 50px;
+      /* Space for sticky redirect banner */
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Fixed Redirect Alert Banner */
+    .redirect-banner {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: linear-gradient(90deg, var(--navy-dark) 0%, var(--navy-medium) 100%);
+      color: var(--white);
+      padding: 10px 20px;
+      text-align: center;
+      font-size: 0.92rem;
+      font-weight: 500;
+      z-index: 10000;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      border-bottom: 2px solid var(--gold-primary);
+    }
+
+    .redirect-banner strong {
+      color: var(--gold-bright);
+      font-weight: 700;
+    }
+
+    .countdown-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--gold-primary);
+      color: var(--navy-dark);
+      font-weight: 800;
+      font-size: 1rem;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      box-shadow: 0 0 8px rgba(245, 166, 35, 0.5);
+      animation: pulse 1s infinite alternate;
+    }
+
+    @keyframes pulse {
+      0% {
+        transform: scale(1);
+      }
+
+      100% {
+        transform: scale(1.1);
+      }
+    }
+
+    .banner-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-left: 10px;
+    }
+
+    .btn-banner {
+      background: var(--gold-primary);
+      color: var(--navy-dark);
+      padding: 4px 12px;
+      border-radius: var(--radius-full);
+      font-size: 0.8rem;
+      font-weight: 700;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .btn-banner:hover {
+      background: var(--gold-bright);
+      transform: translateY(-1px);
+    }
+
+    .btn-pause {
+      background: rgba(255, 255, 255, 0.15);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-pause:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    /* Main Container / Page Wrapper */
+    .page-container {
+      max-width: 1000px;
+      margin: 20px auto 40px auto;
+      background-color: var(--bg-white);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      border: 1px solid rgba(17, 42, 82, 0.08);
+      position: relative;
+    }
+
+    /* Top Decorative Dots */
+    .top-dots-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 16px 28px 0 28px;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+
+    .dot-navy {
+      background-color: var(--navy-dark);
+    }
+
+    .dot-gold {
+      background-color: var(--gold-primary);
+    }
+
+    .dot-gray {
+      background-color: #CBD5E1;
+    }
+
+    /* Header Section */
+    header {
+      padding: 10px 28px 24px 28px;
+      display: flex;
+      justify-content: flex-end;
+      align-items: flex-start;
+    }
+
+    .brand-logo-container {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      text-align: right;
+    }
+
+    .logo-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--navy-dark);
+      color: var(--gold-primary);
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      box-shadow: var(--shadow-sm);
+      border: 2px solid var(--gold-primary);
+    }
+
+    .brand-name {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--navy-dark);
+      letter-spacing: 0.5px;
+      line-height: 1.1;
+      text-transform: uppercase;
+    }
+
+    .brand-tagline {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--navy-medium);
+      letter-spacing: 2px;
+      margin-top: 4px;
+      text-transform: uppercase;
+    }
+
+    .brand-tagline::before,
+    .brand-tagline::after {
+      content: '';
+      display: inline-block;
+      width: 24px;
+      height: 2px;
+      background-color: var(--gold-primary);
+    }
+
+    /* Hero Section */
+    .hero-section {
+      padding: 10px 36px 36px 36px;
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 36px;
+      align-items: center;
+      position: relative;
+    }
+
+    .hero-content {
+      z-index: 2;
+    }
+
+    .hero-title {
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: var(--navy-dark);
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .hero-title .highlight {
+      color: var(--gold-primary);
+      position: relative;
+      display: inline-block;
+    }
+
+    .hero-title .highlight::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background-color: var(--gold-primary);
+      border-radius: 2px;
+    }
+
+    .hero-subhead {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--navy-medium);
+      margin-bottom: 28px;
+      padding-top: 6px;
+    }
+
+    /* Key Features List */
+    .features-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .feature-icon-box {
+      width: 42px;
+      height: 42px;
+      min-width: 42px;
+      background-color: var(--navy-dark);
+      color: var(--white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(11, 29, 58, 0.15);
+      margin-top: 2px;
+    }
+
+    .feature-icon-box svg {
+      width: 20px;
+      height: 20px;
+      stroke: var(--white);
+      fill: none;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .feature-text-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy-dark);
+      line-height: 1.25;
+    }
+
+    .feature-text-desc {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+      font-weight: 500;
+    }
+
+    /* Hero Illustration Graphic */
+    .hero-illustration {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-bg-accent {
+      position: absolute;
+      top: -30px;
+      right: -30px;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 70% 30%, var(--bg-soft-blue) 0%, rgba(235, 243, 250, 0) 70%);
+      border-radius: 50%;
+      z-index: 1;
+    }
+
+    .laptop-graphic-container {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 360px;
+      filter: drop-shadow(0 12px 24px rgba(11, 29, 58, 0.12));
+    }
+
+    /* Section Separator */
+    .section-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin: 10px 36px 24px 36px;
+    }
+
+    .section-divider .line {
+      flex: 1;
+      height: 1px;
+      background-color: #E2E8F0;
+      position: relative;
+    }
+
+    .section-divider .line::after {
+      content: '';
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background-color: var(--navy-medium);
+      border-radius: 50%;
+      top: -2.5px;
+    }
+
+    .section-divider .line.left::after {
+      right: 0;
+    }
+
+    .section-divider .line.right::after {
+      left: 0;
+    }
+
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--navy-dark);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    /* Services Section */
+    .services-section {
+      padding: 0 36px 36px 36px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .service-card {
+      background-color: var(--bg-white);
+      border: 1px solid #E2E8F0;
+      border-radius: var(--radius-md);
+      padding: 24px 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--gold-border);
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background-color: var(--navy-dark);
+      transition: var(--transition);
+    }
+
+    .service-card:hover::before {
+      background-color: var(--gold-primary);
+    }
+
+    .service-icon-wrapper {
+      width: 54px;
+      height: 54px;
+      min-width: 54px;
+      background-color: var(--bg-soft-blue);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #D0E2F5;
+    }
+
+    .service-icon-wrapper svg {
+      width: 26px;
+      height: 26px;
+      stroke: var(--navy-dark);
+      fill: none;
+      stroke-width: 2;
+    }
+
+    .service-details h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--navy-dark);
+      margin-bottom: 4px;
+    }
+
+    .service-details p {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      line-height: 1.35;
+    }
+
+    /* Pricing Banner Section */
+    .pricing-banner-wrapper {
+      padding: 0 36px 36px 36px;
+    }
+
+    .pricing-banner {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-primary) 100%);
+      color: var(--white);
+      border-radius: var(--radius-md);
+      padding: 24px 30px;
+      display: grid;
+      grid-template-columns: 1.1fr 1px 1fr;
+      gap: 24px;
+      align-items: center;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pricing-banner::after {
+      content: '';
+      position: absolute;
+      right: -40px;
+      bottom: -40px;
+      width: 140px;
+      height: 140px;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 50%;
+    }
+
+    .pricing-left {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .pricing-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      color: #CBD5E1;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .price-pill {
+      background-color: var(--gold-bright);
+      color: var(--navy-dark);
+      font-size: 1.55rem;
+      font-weight: 800;
+      padding: 8px 24px;
+      border-radius: var(--radius-full);
+      box-shadow: 0 4px 14px rgba(245, 166, 35, 0.35);
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+      width: 100%;
+      max-width: 310px;
+    }
+
+    .pricing-subtext {
+      font-size: 0.78rem;
+      color: #94A3B8;
+      font-weight: 500;
+    }
+
+    .banner-divider {
+      background-color: rgba(255, 255, 255, 0.15);
+      height: 80%;
+      width: 100%;
+    }
+
+    .pricing-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .tag-icon-circle {
+      width: 48px;
+      height: 48px;
+      min-width: 48px;
+      background-color: var(--gold-bright);
+      color: var(--navy-dark);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(245, 166, 35, 0.25);
+    }
+
+    .tag-icon-circle svg {
+      width: 24px;
+      height: 24px;
+      stroke: var(--navy-dark);
+      fill: none;
+      stroke-width: 2.2;
+    }
+
+    .pricing-right-text h4 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.25;
+    }
+
+    .pricing-right-text p {
+      font-size: 0.82rem;
+      color: #CBD5E1;
+      margin-top: 2px;
+    }
+
+    /* Highlights Section */
+    .highlights-section {
+      padding: 0 36px 36px 36px;
+    }
+
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .highlight-card {
+      background-color: var(--bg-white);
+      border: 1px solid #E2E8F0;
+      border-radius: var(--radius-sm);
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transition: var(--transition);
+    }
+
+    .highlight-card:hover {
+      border-color: var(--gold-primary);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .highlight-icon-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1.5px solid var(--navy-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+      color: var(--navy-dark);
+    }
+
+    .highlight-icon-box svg {
+      width: 20px;
+      height: 20px;
+      stroke: var(--navy-dark);
+      fill: none;
+      stroke-width: 2;
+    }
+
+    .highlight-card h4 {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--navy-dark);
+      margin-bottom: 2px;
+    }
+
+    .highlight-card p {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      line-height: 1.25;
+      font-weight: 500;
+    }
+
+    /* Contact Section ("LET'S WORK TOGETHER") */
+    .contact-section-wrapper {
+      padding: 0 36px 28px 36px;
+    }
+
+    .contact-card {
+      background-color: var(--navy-dark);
+      color: var(--white);
+      border-radius: var(--radius-md);
+      padding: 24px 28px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .contact-title-box {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .contact-title-box h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: var(--white);
+      display: inline-block;
+      position: relative;
+      text-transform: uppercase;
+    }
+
+    .contact-title-box h3::after {
+      content: '';
+      display: block;
+      width: 50px;
+      height: 3px;
+      background-color: var(--gold-primary);
+      margin: 6px auto 0 auto;
+      border-radius: 2px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      align-items: center;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      transition: var(--transition);
+    }
+
+    .contact-item:hover {
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .contact-icon-circle {
+      width: 40px;
+      height: 40px;
+      min-width: 40px;
+      background-color: var(--gold-bright);
+      color: var(--navy-dark);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .contact-icon-circle svg {
+      width: 20px;
+      height: 20px;
+      stroke: var(--navy-dark);
+      fill: none;
+      stroke-width: 2.2;
+    }
+
+    .contact-info {
+      overflow: hidden;
+    }
+
+    .contact-info .main-val {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--white);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: block;
+    }
+
+    .contact-info .sub-val {
+      font-size: 0.72rem;
+      color: #94A3B8;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* Direct WhatsApp CTA Button */
+    .whatsapp-cta-bar {
+      margin-top: 18px;
+      text-align: center;
+    }
+
+    .btn-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background-color: #25D366;
+      color: var(--white);
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 12px 28px;
+      border-radius: var(--radius-full);
+      box-shadow: 0 4px 14px rgba(37, 211, 102, 0.3);
+      transition: var(--transition);
+    }
+
+    .btn-whatsapp:hover {
+      background-color: #20BA5A;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(37, 211, 102, 0.4);
+    }
+
+    .btn-whatsapp svg {
+      width: 22px;
+      height: 22px;
+      fill: var(--white);
+    }
+
+    /* Footer Section */
+    footer {
+      padding: 0 36px 28px 36px;
+      text-align: center;
+    }
+
+    .footer-pill-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .footer-line {
+      flex: 1;
+      height: 1px;
+      background-color: var(--gold-border);
+      max-width: 140px;
+    }
+
+    .footer-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--bg-soft-blue);
+      border: 1px solid var(--navy-medium);
+      color: var(--navy-dark);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 6px 20px;
+      border-radius: var(--radius-full);
+    }
+
+    .footer-badge svg {
+      width: 16px;
+      height: 16px;
+      fill: var(--gold-primary);
+      stroke: var(--navy-dark);
+      stroke-width: 1;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 868px) {
+      .hero-section {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .hero-illustration {
+        order: -1;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .pricing-banner {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        text-align: center;
+      }
+
+      .banner-divider {
+        height: 1px;
+        width: 100%;
+      }
+
+      .pricing-right {
+        justify-content: center;
+      }
+
+      .highlights-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+    }
+
+    @media (max-width: 540px) {
+      body {
+        padding-top: 65px;
+      }
+
+      .page-container {
+        margin: 10px;
+        border-radius: var(--radius-md);
+      }
+
+      .redirect-banner {
+        font-size: 0.8rem;
+        flex-direction: column;
+        gap: 6px;
+        padding: 8px;
+      }
+
+      .hero-title {
+        font-size: 2.1rem;
+      }
+
+      .hero-section,
+      .services-section,
+      .pricing-banner-wrapper,
+      .highlights-section,
+      .contact-section-wrapper,
+      footer {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+
+      .highlights-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .price-pill {
+        font-size: 1.25rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Fixed Auto-Redirect Alert Banner -->
+  <div class="redirect-banner" id="redirectBanner">
+    <div>⚡ Redirecting to WhatsApp in <span class="countdown-badge" id="countdown">20</span> seconds...</div>
+    <div class="banner-actions">
+      <a href="https://wa.me/917827174279" class="btn-banner">Chat Now ➔</a>
+      <button class="btn-pause" id="pauseBtn" onclick="togglePauseRedirect()">Pause</button>
+    </div>
+  </div>
+
+  <!-- Main Website Container -->
+  <div class="page-container">
+
+    <!-- Decorative Window Dots Bar -->
+    <div class="top-dots-bar">
+      <span class="dot dot-navy"></span>
+      <span class="dot dot-gold"></span>
+      <span class="dot dot-gray"></span>
+    </div>
+
+    <!-- Header / Brand Section -->
+    <header>
+      <div class="brand-logo-container">
+        <div class="logo-badge">
+          &lt;/&gt;
+        </div>
+        <h1 class="brand-name">PRAMESH BAGHEL</h1>
+        <div class="brand-tagline">FREELANCING SERVICES</div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="hero-content">
+        <h2 class="hero-title">We Build <span class="highlight">Digital Solutions</span></h2>
+        <p class="hero-subhead">Professional Websites &amp; Software for Your Business</p>
+
+        <div class="features-list">
+          <!-- Feature Item 1 -->
+          <div class="feature-item">
+            <div class="feature-icon-box">
+              <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="2" y1="12" x2="22" y2="12"></line>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z">
+                </path>
+              </svg>
+            </div>
+            <div>
+              <div class="feature-text-title">Modern &amp; Responsive Design</div>
+              <div class="feature-text-desc">Mobile friendly, fast &amp; user focused</div>
+            </div>
+          </div>
+
+          <!-- Feature Item 2 -->
+          <div class="feature-item">
+            <div class="feature-icon-box">
+              <svg viewBox="0 0 24 24">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+            </div>
+            <div>
+              <div class="feature-text-title">Clean &amp; Efficient Code</div>
+              <div class="feature-text-desc">Secure, scalable &amp; SEO optimized</div>
+            </div>
+          </div>
+
+          <!-- Feature Item 3 -->
+          <div class="feature-item">
+            <div class="feature-icon-box">
+              <svg viewBox="0 0 24 24">
+                <line x1="18" y1="20" x2="18" y2="10"></line>
+                <line x1="12" y1="20" x2="12" y2="4"></line>
+                <line x1="6" y1="20" x2="6" y2="14"></line>
+              </svg>
+            </div>
+            <div>
+              <div class="feature-text-title">Results Driven Approach</div>
+              <div class="feature-text-desc">Built to grow your business online</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Vector Laptop & Desk Graphics -->
+      <div class="hero-illustration">
+        <div class="hero-bg-accent"></div>
+        <div class="laptop-graphic-container">
+          <svg viewBox="0 0 450 350" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="screenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="100%" stop-color="#f0f5fa" />
+              </linearGradient>
+              <linearGradient id="goldAccentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#E59A00" />
+                <stop offset="100%" stop-color="#F5A623" />
+              </linearGradient>
+            </defs>
+
+            <!-- Decorative Plant on Left -->
+            <g transform="translate(10, 160)">
+              <!-- Pot -->
+              <path d="M 40,110 L 50,150 L 75,150 L 85,110 Z" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="2" />
+              <ellipse cx="62.5" cy="110" rx="22.5" ry="5" fill="#CBD5E1" />
+              <!-- Leaves -->
+              <path d="M 62,110 Q 30,70 20,40 Q 45,55 62,110" fill="#2E7D32" />
+              <path d="M 62,110 Q 70,50 65,20 Q 80,45 62,110" fill="#388E3C" />
+              <path d="M 62,110 Q 95,80 105,50 Q 85,75 62,110" fill="#4CAF50" />
+            </g>
+
+            <!-- Coffee Mug on Right -->
+            <g transform="translate(370, 210)">
+              <rect x="0" y="20" width="36" height="45" rx="5" fill="#112A52" />
+              <path d="M 36,30 C 50,30 50,52 36,52" fill="none" stroke="#112A52" stroke-width="4" />
+              <ellipse cx="18" cy="20" rx="18" ry="4" fill="#1E3A68" />
+            </g>
+
+            <!-- Laptop Computer -->
+            <!-- Screen Body -->
+            <rect x="80" y="40" width="280" height="190" rx="12" fill="#0B1D3A" />
+            <!-- Inner Screen Display -->
+            <rect x="90" y="50" width="260" height="170" rx="4" fill="url(#screenGrad)" />
+
+            <!-- Web Browser Header inside Laptop Screen -->
+            <rect x="90" y="50" width="260" height="22" fill="#112A52" />
+            <circle cx="102" cy="61" r="3.5" fill="#FF5F56" />
+            <circle cx="114" cy="61" r="3.5" fill="#FFBD2E" />
+            <circle cx="126" cy="61" r="3.5" fill="#27C93F" />
+            <rect x="145" y="55" width="160" height="12" rx="6" fill="#1E3A68" />
+
+            <!-- Website Mockup Components on Laptop Screen -->
+            <!-- Hero Banner Box -->
+            <rect x="102" y="82" width="130" height="60" rx="4" fill="url(#goldAccentGrad)" />
+            <!-- Mock Image Placeholder -->
+            <rect x="242" y="82" width="96" height="60" rx="4" fill="#E2E8F0" />
+            <path d="M 242,130 L 265,105 L 285,125 L 305,100 L 338,135 Z" fill="#CBD5E1" />
+            <circle cx="315" cy="98" r="7" fill="#FFF8E6" />
+
+            <!-- Mock Text Content Lines -->
+            <rect x="102" y="152" width="110" height="8" rx="4" fill="#112A52" />
+            <rect x="102" y="166" width="236" height="5" rx="2.5" fill="#CBD5E1" />
+            <rect x="102" y="176" width="210" height="5" rx="2.5" fill="#CBD5E1" />
+            <rect x="102" y="186" width="160" height="5" rx="2.5" fill="#CBD5E1" />
+
+            <!-- Button Mockup -->
+            <rect x="102" y="198" width="65" height="14" rx="4" fill="#112A52" />
+
+            <!-- Laptop Base Bottom -->
+            <path
+              d="M 50,230 L 400,230 C 410,230 415,236 410,244 L 390,250 C 390,253 385,255 375,255 L 75,255 C 65,255 60,253 60,250 L 40,244 C 35,236 40,230 50,230 Z"
+              fill="#CBD5E1" />
+            <path d="M 50,230 L 400,230 L 392,242 L 58,242 Z" fill="#E2E8F0" />
+            <!-- Laptop Notch -->
+            <path d="M 200,230 L 250,230 L 246,236 L 204,236 Z" fill="#94A3B8" />
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Divider -->
+    <div class="section-divider">
+      <div class="line left"></div>
+      <h2 class="section-title">MY SERVICES</h2>
+      <div class="line right"></div>
+    </div>
+
+    <!-- My Services Cards Section -->
+    <section class="services-section">
+      <div class="services-grid">
+        <!-- Service Card 1 -->
+        <div class="service-card">
+          <div class="service-icon-wrapper">
+            <svg viewBox="0 0 24 24">
+              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+              <line x1="8" y1="21" x2="16" y2="21"></line>
+              <line x1="12" y1="17" x2="12" y2="21"></line>
+            </svg>
+          </div>
+          <div class="service-details">
+            <h3>Website Development</h3>
+            <p>Custom, Responsive &amp; SEO Friendly Websites</p>
+          </div>
+        </div>
+
+        <!-- Service Card 2 -->
+        <div class="service-card">
+          <div class="service-icon-wrapper">
+            <svg viewBox="0 0 24 24">
+              <polyline points="16 18 22 12 16 6"></polyline>
+              <polyline points="8 6 2 12 8 18"></polyline>
+            </svg>
+          </div>
+          <div class="service-details">
+            <h3>Software Development</h3>
+            <p>Custom Software Solutions for Your Needs</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Banner Section -->
+    <section class="pricing-banner-wrapper">
+      <div class="pricing-banner">
+        <!-- Left Side: Price Range -->
+        <div class="pricing-left">
+          <div class="pricing-label">PROJECT PRICE RANGE</div>
+          <div class="price-pill">₹6,000 – ₹15,000</div>
+          <div class="pricing-subtext">Flexible solutions for every budget</div>
+        </div>
+
+        <!-- Middle Divider Line -->
+        <div class="banner-divider"></div>
+
+        <!-- Right Side: Quality & Offer -->
+        <div class="pricing-right">
+          <div class="tag-icon-circle">
+            <svg viewBox="0 0 24 24">
+              <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+              <line x1="7" y1="7" x2="7.01" y2="7"></line>
+            </svg>
+          </div>
+          <div class="pricing-right-text">
+            <h4>Affordable Pricing, Quality Assured</h4>
+            <p>Let's build something great together!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Highlights Section (4 Columns) -->
+    <section class="highlights-section">
+      <div class="highlights-grid">
+        <!-- Highlight Item 1 -->
+        <div class="highlight-card">
+          <div class="highlight-icon-box">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <polyline points="9 12 11 14 15 10"></polyline>
+            </svg>
+          </div>
+          <h4>Quality Work</h4>
+          <p>Clean, reliable &amp; best practices</p>
+        </div>
+
+        <!-- Highlight Item 2 -->
+        <div class="highlight-card">
+          <div class="highlight-icon-box">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+          </div>
+          <h4>On Time Delivery</h4>
+          <p>Committed to deadlines</p>
+        </div>
+
+        <!-- Highlight Item 3 -->
+        <div class="highlight-card">
+          <div class="highlight-icon-box">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
+              <path
+                d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z">
+              </path>
+            </svg>
+          </div>
+          <h4>Support</h4>
+          <p>Quick response &amp; support</p>
+        </div>
+
+        <!-- Highlight Item 4 -->
+        <div class="highlight-card">
+          <div class="highlight-icon-box">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3">
+              </path>
+            </svg>
+          </div>
+          <h4>Satisfaction</h4>
+          <p>100% client satisfaction</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section ("LET'S WORK TOGETHER") -->
+    <section class="contact-section-wrapper">
+      <div class="contact-card">
+        <div class="contact-title-box">
+          <h3>LET'S WORK TOGETHER</h3>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Person Info -->
+          <div class="contact-item">
+            <div class="contact-icon-circle">
+              <svg viewBox="0 0 24 24">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+            </div>
+            <div class="contact-info">
+              <span class="main-val">Pramesh Baghel</span>
+              <span class="sub-val">Freelancer</span>
+            </div>
+          </div>
+
+          <!-- Email Info -->
+          <a href="mailto:prameshbaghel119@gmail.com" class="contact-item">
+            <div class="contact-icon-circle">
+              <svg viewBox="0 0 24 24">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+            </div>
+            <div class="contact-info">
+              <span class="main-val" title="prameshbaghel119@gmail.com">prameshbaghel119@gmail.com</span>
+              <span class="sub-val">Email</span>
+            </div>
+          </a>
+
+          <!-- Mobile / WhatsApp Info -->
+          <a href="https://wa.me/917827174279" class="contact-item">
+            <div class="contact-icon-circle">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+                </path>
+              </svg>
+            </div>
+            <div class="contact-info">
+              <span class="main-val">7827174279</span>
+              <span class="sub-val">Mobile</span>
+            </div>
+          </a>
+        </div>
+
+        <!-- Big WhatsApp Button CTA -->
+        <div class="whatsapp-cta-bar">
+          <a href="https://wa.me/917827174279" class="btn-whatsapp">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-1.121 4.097 4.103-1.077z" />
+            </svg>
+            Connect Immediately on WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer Tagline -->
+    <footer>
+      <div class="footer-pill-container">
+        <div class="footer-line"></div>
+        <div class="footer-badge">
+          <svg viewBox="0 0 24 24">
+            <polygon
+              points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+            </polygon>
+          </svg>
+          Your Idea. My Code. Your Success.
+        </div>
+        <div class="footer-line"></div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Auto-Redirect Countdown Script -->
+  <script>
+    (function () {
+      const redirectUrl = "https://wa.me/917827174279";
+      let secondsLeft = 20;
+      let isPaused = false;
+
+      const countdownEl = document.getElementById("countdown");
+      const pauseBtn = document.getElementById("pauseBtn");
+      const redirectBanner = document.getElementById("redirectBanner");
+
+      const timer = setInterval(() => {
+        if (isPaused) return;
+
+        secondsLeft--;
+        if (countdownEl) {
+          countdownEl.textContent = secondsLeft;
+        }
+
+        if (secondsLeft <= 0) {
+          clearInterval(timer);
+          window.location.href = redirectUrl;
+        }
+      }, 1000);
+
+      window.togglePauseRedirect = function () {
+        isPaused = !isPaused;
+        if (isPaused) {
+          pauseBtn.textContent = "Resume";
+          pauseBtn.style.background = "rgba(255, 255, 255, 0.4)";
+        } else {
+          pauseBtn.textContent = "Pause";
+          pauseBtn.style.background = "rgba(255, 255, 255, 0.15)";
+        }
+      };
+    })();
+  </script>
+</body>
+
+</html>
